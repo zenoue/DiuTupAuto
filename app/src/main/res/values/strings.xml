@@ -18,4 +18,8 @@
     <string name="action_search">Tìm</string>
     <string name="action_reload">Tải lại</string>
     <string name="waiting_surface">Đang chờ màn hình xe…</string>
+    <string name="installer_ok">✅ Bộ cài: Google Play (%1$s) — Android Auto sẽ hiện app.</string>
+    <string name="installer_bad">⚠️ Bộ cài hiện tại: %1$s\nAndroid Auto sẽ ẨN màn hình video. Cài lại bằng:\nadb install -r -i com.android.vending app-debug.apk\nrồi buộc dừng Android Auto và kết nối lại xe.</string>
+    <string name="installer_none">(trống — cài bằng adb thường / mở file APK)</string>
+    <string name="media_hint">Mở \"DiuTup Auto\" từ danh sách ứng dụng của xe (biểu tượng dẫn đường) để xem video.</string>
 </resources>

@@ -40,6 +40,19 @@ class MainActivity : AppCompatActivity() {
             if (id == EditorInfo.IME_ACTION_GO) { submit(); true } else false
         }
 
+        val installer = InstallerCheck.installer(this)
+        val installerView = TextView(this).apply {
+            textSize = 15f
+            setPadding(pad, pad, pad, pad)
+            if (installer == InstallerCheck.PLAY_STORE) {
+                text = getString(R.string.installer_ok, installer)
+                setBackgroundColor(0x3322AA22)
+            } else {
+                text = getString(R.string.installer_bad, installer ?: getString(R.string.installer_none))
+                setBackgroundColor(0x44FF5500)
+            }
+        }
+
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(pad, pad, pad, pad)
@@ -47,6 +60,7 @@ class MainActivity : AppCompatActivity() {
                 text = getString(R.string.app_name)
                 textSize = 24f
             })
+            addView(installerView)
             addView(TextView(this@MainActivity).apply {
                 text = getString(R.string.instructions)
                 textSize = 15f

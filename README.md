@@ -22,9 +22,18 @@ Trên điện thoại có ô tìm kiếm để hành khách gõ rồi đẩy lê
 2. Cài qua adb, đặt installer là Google Play để Android Auto nhận app:
 
    ```
-   adb install -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
+   adb install -r -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
+   adb shell dumpsys package com.diutup.auto | grep -i installer   # phải ra com.android.vending
    ```
-3. Kết nối xe → mở "DiuTup Auto".
+3. Buộc dừng Android Auto (Cài đặt → Ứng dụng → Android Auto → Buộc dừng) rồi kết nối lại xe.
+4. Mở "DiuTup Auto" (biểu tượng dẫn đường) trên màn xe.
+
+## App không hiện trên xe?
+
+- Mở app trên điện thoại: khung trên cùng cho biết bộ cài đang ghi nhận. Không phải `com.android.vending`
+  thì Android Auto ẩn màn hình video. Cài/cập nhật bằng cách khác (mở APK, `adb install` không có `-i`) sẽ xoá thông tin này.
+- Trên xe chỉ thấy mục media "DiuTup Auto" mà không có màn hình video → cùng nguyên nhân bộ cài.
+- Android Auto → Cài đặt → Tuỳ chỉnh trình chạy (Customize launcher): kiểm tra DiuTup Auto đã được bật.
 
 ## Giới hạn
 
