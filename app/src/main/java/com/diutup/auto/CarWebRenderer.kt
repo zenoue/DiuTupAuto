@@ -59,12 +59,14 @@ class CarWebRenderer(private val carContext: CarContext) : SurfaceCallback {
         val w = container.width
         val h = container.height
         if (w <= 0 || h <= 0) return
-        Log.d(TAG, "surface available ${w}x$h dpi=${container.dpi}")
+        // Cap density so the page is at least TABLET_MIN_CSS_WIDTH CSS px wide -> tablet layout.
+        val dpi = minOf(container.dpi, w * 160 / TABLET_MIN_CSS_WIDTH).coerceAtLeast(MIN_DPI)
+        Log.d(TAG, "surface available ${w}x$h hostDpi=${container.dpi} dpi=$dpi")
 
         val existing = virtualDisplay
         if (existing != null) {
             // Keep the WebView (and its playback state) alive; just retarget the display.
-            existing.resize(w, h, container.dpi)
+            existing.resize(w, h, dpi)
             existing.surface = surface
             return
         }
@@ -72,7 +74,7 @@ class CarWebRenderer(private val carContext: CarContext) : SurfaceCallback {
         val dm = carContext.getSystemService(DisplayManager::class.java)
         val vd = dm.createVirtualDisplay(
             "DiuTupAuto",
-            w, h, container.dpi,
+            w, h, dpi,
             surface,
             DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY,
         )
@@ -227,6 +229,7 @@ class CarWebRenderer(private val carContext: CarContext) : SurfaceCallback {
                     builtInZoomControls = true
                     displayZoomControls = false
                     cacheMode = WebSettings.LOAD_DEFAULT
+                    userAgentString = tabletUserAgent(userAgentString)
                 }
                 webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(
@@ -269,5 +272,19 @@ class CarWebRenderer(private val carContext: CarContext) : SurfaceCallback {
     private companion object {
         const val TAG = "CarWebRenderer"
         const val DRAG_IDLE_MS = 120L
+        const val TABLET_MIN_CSS_WIDTH = 960
+        const val MIN_DPI = 100
+
+        /**
+         * Turns the default WebView UA into an Android-tablet Chrome UA so YouTube serves
+         * its tablet experience: drop the WebView markers ("; wv", "Version/4.0") and
+         * the "Mobile" token, and use a tablet device model.
+         */
+        fun tabletUserAgent(defaultUa: String): String =
+            defaultUa
+                .replace("; wv", "")
+                .replace(Regex("""Version/\S+ """), "")
+                .replace(" Mobile", "")
+                .replace(Regex("""\(Linux; Android ([\d.]+);[^)]*\)"""), "(Linux; Android $1; SM-X710)")
     }
 }

@@ -3,7 +3,14 @@
     <string name="app_name">DiuTup Auto</string>
     <string name="search_hint">Tìm trên YouTube…</string>
     <string name="send_to_car">Mở trên xe</string>
-    <string name="instructions">Cách dùng trên Android Auto:\n\n1. Mở app Android Auto trên điện thoại → Cài đặt → bấm 10 lần vào \"Phiên bản\" để bật chế độ nhà phát triển.\n2. Menu ⋮ → Cài đặt nhà phát triển → bật \"Nguồn không xác định\" (Unknown sources).\n3. Kết nối xe, trong danh sách ứng dụng của Android Auto chọn \"DiuTup Auto\".\n4. Chạm để bấm, vuốt để cuộn. Các nút: Quay lại, Trang chủ, Tìm kiếm, Tải lại.\n\nÔ bên dưới cho phép hành khách gõ tìm kiếm trên điện thoại rồi đẩy lên màn hình xe.\n\n⚠️ Chỉ xem khi xe đã đỗ hoặc dành cho hành khách.</string>
+    <string name="instructions">Cách dùng trên Android Auto:
+
+1. Cài app bằng adb để Android Auto coi như cài từ Google Play:
+   adb install -i com.android.vending app-debug.apk
+2. Kết nối xe, trong danh sách ứng dụng của Android Auto chọn \"DiuTup Auto\".
+3. Màn xe hiện YouTube giao diện máy tính bảng. Chạm để bấm, vuốt để cuộn. Các nút: Quay lại, Trang chủ, Tìm kiếm, Tải lại.
+
+Ô bên dưới cho phép gõ tìm kiếm (hoặc dán link YouTube) trên điện thoại rồi đẩy lên màn hình xe.</string>
     <string name="sent">Đã gửi lên màn hình xe</string>
     <string name="not_connected">Chưa kết nối Android Auto — sẽ mở khi kết nối</string>
     <string name="action_back">Quay lại</string>

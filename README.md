@@ -1,6 +1,6 @@
 # DiuTup Auto
 
-Hiển thị giao diện YouTube (m.youtube.com) lên màn hình Android Auto.
+Hiển thị YouTube giao diện máy tính bảng (m.youtube.com, UA tablet Android) lên màn hình Android Auto.
 
 ## Cách hoạt động
 
@@ -19,15 +19,16 @@ Trên điện thoại có ô tìm kiếm để hành khách gõ rồi đẩy lê
 
 1. Build: `./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`
    (hoặc tải artifact từ tab Actions trên GitHub).
-2. Cài APK lên điện thoại.
-3. Android Auto → Cài đặt → chạm 10 lần vào "Phiên bản" → menu ⋮ → Cài đặt nhà phát triển →
-   bật **Nguồn không xác định**.
-4. Kết nối xe (hoặc Desktop Head Unit) → mở "DiuTup Auto".
+2. Cài qua adb, đặt installer là Google Play để Android Auto nhận app:
+
+   ```
+   adb install -i com.android.vending app/build/outputs/apk/debug/app-debug.apk
+   ```
+3. Kết nối xe → mở "DiuTup Auto".
 
 ## Giới hạn
 
-- Chỉ sideload, Google Play sẽ không duyệt (app giả làm app dẫn đường).
 - Bàn phím trên xe có thể bị khoá khi xe chạy; dùng ô tìm kiếm trên điện thoại.
 - Chạm vào ô tìm kiếm *bên trong* trang YouTube không gõ được (virtual display không có bàn phím) — dùng nút Tìm.
 - Cần host Android Auto hỗ trợ Car API level 5+ (để nhận sự kiện chạm).
-- Chỉ xem khi xe đỗ hoặc cho hành khách.
+- Bố cục do m.youtube.com quyết định theo độ rộng màn (CSS px = px / mật độ điểm ảnh của màn xe).
