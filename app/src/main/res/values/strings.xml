@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DiuTup Auto</string>
+
+    <!-- Car browse tabs -->
+    <string name="tab_home">Trang chủ</string>
+    <string name="tab_explore">Khám phá</string>
+    <string name="tab_history">Đã xem</string>
+
+    <!-- Explore categories -->
+    <string name="cat_music">Âm nhạc</string>
+    <string name="cat_news">Tin tức</string>
+    <string name="cat_comedy">Hài hước</string>
+    <string name="cat_podcast">Podcast</string>
+    <string name="cat_story">Truyện audio</string>
+    <string name="cat_gaming">Trò chơi</string>
+    <string name="cat_sport">Thể thao</string>
+    <string name="cat_bolero">Bolero</string>
+
+    <string name="views_suffix">lượt xem</string>
+    <string name="empty_history">Chưa xem video nào</string>
+    <string name="load_failed">Không tải được danh sách</string>
+    <string name="play_failed">Không phát được video này</string>
+
+    <!-- Phone screen -->
+    <string name="instructions">DiuTup Auto hiện danh sách video YouTube trên Android Auto.\n\n• Cắm xe → mở biểu tượng DiuTup Auto trong danh sách ứng dụng của xe.\n• Các tab: Trang chủ, Khám phá (theo chủ đề), Đã xem.\n• Bấm biểu tượng kính lúp trên xe để tìm kiếm (giọng nói hoặc bàn phím khi xe đỗ).\n• Chọn một video để phát âm thanh qua loa xe; màn hình xe hiện ảnh bìa, tên video và nút điều khiển.\n\nÔ bên dưới để tìm và phát ngay từ điện thoại.</string>
     <string name="search_hint">Tìm trên YouTube…</string>
-    <string name="send_to_car">Mở trên xe</string>
-    <string name="instructions">Cách dùng trên Android Auto:
-
-1. Cài app bằng adb để Android Auto coi như cài từ Google Play:
-   adb install -i com.android.vending app-debug.apk
-2. Kết nối xe, trong danh sách ứng dụng của Android Auto chọn \"DiuTup Auto\".
-3. Màn xe hiện YouTube giao diện máy tính bảng. Chạm để bấm, vuốt để cuộn. Các nút: Quay lại, Trang chủ, Tìm kiếm, Tải lại.
-
-Ô bên dưới cho phép gõ tìm kiếm (hoặc dán link YouTube) trên điện thoại rồi đẩy lên màn hình xe.</string>
-    <string name="sent">Đã gửi lên màn hình xe</string>
-    <string name="not_connected">Chưa kết nối Android Auto — sẽ mở khi kết nối</string>
-    <string name="action_back">Quay lại</string>
-    <string name="action_home">Trang chủ</string>
-    <string name="action_search">Tìm</string>
-    <string name="action_reload">Tải lại</string>
-    <string name="waiting_surface">Đang chờ màn hình xe…</string>
-    <string name="installer_ok">✅ Bộ cài: Google Play (%1$s) — Android Auto sẽ hiện app.</string>
-    <string name="installer_bad">⚠️ Bộ cài hiện tại: %1$s\nAndroid Auto sẽ ẨN màn hình video. Cài lại bằng:\nadb install -r -i com.android.vending app-debug.apk\nrồi buộc dừng Android Auto và kết nối lại xe.</string>
-    <string name="installer_none">(trống — cài bằng adb thường / mở file APK)</string>
-    <string name="media_hint">Mở \"DiuTup Auto\" từ danh sách ứng dụng của xe (biểu tượng dẫn đường) để xem video.</string>
+    <string name="search_play">Tìm &amp; phát</string>
+    <string name="searching">Đang tìm…</string>
 </resources>
